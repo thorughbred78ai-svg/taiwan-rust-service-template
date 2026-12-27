@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="title">台灣 Rust 服務模板</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, "Noto Sans TC", sans-serif; margin: 2rem auto; max-width: 44rem; padding: 0 1rem; line-height: 1.6; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  button { cursor: pointer; padding: .3rem .8rem; }
+  code { background: rgba(127,127,127,.18); padding: .1rem .35rem; border-radius: .3rem; }
+  .muted { opacity: .75; font-size: .9em; }
+</style>
+</head>
+<body>
+<header>
+  <h1 data-i18n="title">台灣 Rust 服務模板</h1>
+  <button id="langToggle" type="button">English</button>
+</header>
+<p data-i18n="intro">這是共用服務模板的雙語 UI 骨架。複製此 repo、換上你的資料來源與頁面即可；所有使用者可見字串都必須同時提供繁體中文與英文，包含資料驅動的清單。</p>
+<h2 data-i18n="endpoints">端點</h2>
+<ul>
+  <li><code>GET /healthz</code> — <span data-i18n="health">健康檢查</span></li>
+  <li><code>GET /api/info</code> — <span data-i18n="info">服務資訊</span></li>
+</ul>
+<p class="muted" data-i18n="footer">非官方開源工具。Creator: HHHuang · License: MIT</p>
+<script>
+// Bilingual skeleton: every string lives in BOTH dictionaries.
+// Add keys to zh and en together; never ship a string in only one language.
+const I18N = {
+  zh: {
+    title: "台灣 Rust 服務模板",
+    intro: "這是共用服務模板的雙語 UI 骨架。複製此 repo、換上你的資料來源與頁面即可；所有使用者可見字串都必須同時提供繁體中文與英文，包含資料驅動的清單。",
+    endpoints: "端點",
+    health: "健康檢查",
+    info: "服務資訊",
+    footer: "非官方開源工具。Creator: HHHuang · License: MIT",
+    toggle: "English"
+  },
+  en: {
+    title: "Taiwan Rust Service Template",
+    intro: "Bilingual UI skeleton of the shared service template. Copy this repo and plug in your data source and pages; every user-visible string must ship in both Traditional Chinese and English, data-driven lists included.",
+    endpoints: "Endpoints",
+    health: "Health check",
+    info: "Service info",
+    footer: "Unofficial open-source tool. Creator: HHHuang · License: MIT",
+    toggle: "繁體中文"
+  }
+};
+let lang = localStorage.getItem("lang") || "zh";
+function apply() {
+  document.documentElement.lang = lang === "zh" ? "zh-Hant-TW" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const v = I18N[lang][el.dataset.i18n];
+    if (v) el.textContent = v;
+  });
+  document.getElementById("langToggle").textContent = I18N[lang].toggle;
+  localStorage.setItem("lang", lang);
+}
+document.getElementById("langToggle").addEventListener("click", () => {
+  lang = lang === "zh" ? "en" : "zh";
+  apply();
+});
+apply();
+</script>
+</body>
+</html>
