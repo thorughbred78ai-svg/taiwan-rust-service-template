@@ -8,6 +8,8 @@
 
 **Ecosystem:** [Taiwan GIS AI](https://github.com/thorughbred78ai-svg/taiwan-gis-ai) · [Gov Data MCP](https://github.com/thorughbred78ai-svg/taiwan-gov-data-mcp) · [Showcase](https://thorughbred78ai-svg.github.io/)
 
+![Screenshot](docs/screenshot.png)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-axum-orange.svg)](https://www.rust-lang.org/)
 [![Creator](https://img.shields.io/badge/Creator-HHHuang-blue.svg)](https://github.com/thorughbred78ai-svg)
@@ -87,3 +89,10 @@ IDLE_TIMEOUT_SECS=0 cargo run --release       # 永不閒置退出
 - 非官方工具；接上真實資料後，正式資訊以官方來源為準。
 
 Creator: HHHuang · License: MIT
+
+---
+
+## Offline behaviour / 離線行為
+
+- 繁體中文：範本骨架（UI、/healthz、/api/info）完全在本機執行、無上游抓取，斷網可正常啟動與試用；複製後自行接上的資料來源，其離線行為須由新服務另行說明。
+- English: The template skeleton (UI, /healthz, /api/info) runs entirely locally with no upstream fetch, so it starts and can be tried offline; any data source you wire in after copying it needs its own offline-behaviour note.
