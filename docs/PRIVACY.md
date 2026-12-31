@@ -16,3 +16,6 @@
 - Log 只寫 stderr（監聽位址、關閉原因），不記錄請求內容、金鑰或 token。
 - 衍生服務新增資料來源時必須更新本檔：列明上游、抓取內容、本機快取與保留時間；
   金鑰只放環境檔（mode 600），只送往其官方端點。
+
+## Personal data protection (hh-pii-v1, hh-spec-v5)
+- Collect nothing by default; keep the data inventory above current. Follow `docs/PERSONAL-DATA-PROTECTION.md`: zero-trust API (object-level authz, deny default), rate limit + cumulative anomaly detection, DLP scan before logs/AI/export/commit (`scripts/check_pii.py`), mask personal data, confidential/personal never to cloud AI.
