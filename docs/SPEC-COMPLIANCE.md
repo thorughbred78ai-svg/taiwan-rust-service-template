@@ -1,6 +1,6 @@
 # Spec compliance — taiwan-rust-service-template
 
-- Spec: `hh-spec-v1` (canonical: taiwan-shared-crates/docs/UNIFIED-SPEC.md)
+- Spec: `hh-spec-v2 (v1 accepted)` (canonical: taiwan-shared-crates/docs/UNIFIED-SPEC.md)
 - Kind: web-rust (adoption template for the 56-repo suite)
 - Implemented: hh-theme-v1 day/night, hh-i18n-v1 six-language (partial,
   labelled), hh-ai-v1 status card + start/stop gate, >=85C/>=90C guards,
@@ -9,3 +9,5 @@
 - Limits: derived services must re-check applicability (GIS tiles,
   PMTiles, offline) and record exceptions; screen confirmation pending.
 Creator: HHHuang. License: MIT.
+- v2: international-first mapping, deploy_check.py, migration window (new items WARN).
+- A11y target: WCAG 2.2 AA (documented target, not a conformance claim).

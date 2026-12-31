@@ -1,6 +1,3 @@
-# Unified spec hh-spec-v1
+# Unified spec
 
-Canonical spec: `taiwan-shared-crates/docs/UNIFIED-SPEC.md`.
-This template is the adoption copy: snippets, checker
-(`scripts/check_unified_spec.py`) and `spec-check.yml` CI gate.
-Creator: HHHuang. License: MIT.
+Canonical: taiwan-shared-crates/docs/UNIFIED-SPEC.md (hh-spec-v2, international rules first: OpenSSF/SLSA/SPDX/OGC/WCAG 2.2 AA/SemVer). v1 markers accepted. Deploy: build low-parallel -> restart -> `scripts/deploy_check.py` -> screenshot. Creator: HHHuang. MIT.
