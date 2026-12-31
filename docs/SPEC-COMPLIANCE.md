@@ -12,3 +12,4 @@ Creator: HHHuang. License: MIT.
 - v2: international-first mapping, deploy_check.py, migration window (new items WARN).
 - A11y target: WCAG 2.2 AA (documented target, not a conformance claim).
 - hh-spec-v5 adopted: personal data protection (hh-pii-v1), docs/PERSONAL-DATA-PROTECTION.md, scripts/check_pii.py in verification gate; derived services apply the checklist at their next revamp.
+- hh-c4-v1 adopted: C4 + Mermaid architecture diagrams (docs/ARCHITECTURE-C4.md; L1 Context + L2 Container in ARCHITECTURE.md; checker c4:* WARN in migration window).
