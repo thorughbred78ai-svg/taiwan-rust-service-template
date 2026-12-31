@@ -58,7 +58,7 @@ async fn api_info() -> Json<serde_json::Value> {
 
 fn router(state: Shared) -> Router {
     let activity_state = state.clone();
-    Router::new()
+    Router::new().route("/api/ai/status", axum::routing::get(ai_status_h)).route("/api/ai/start", axum::routing::post(ai_start_h)).route("/api/ai/stop", axum::routing::post(ai_stop_h)).route("/api/evidence", axum::routing::get(evidence_h))
         .route("/", get(index))
         .route("/healthz", get(healthz))
         .route("/api/health", get(healthz))
@@ -139,6 +139,39 @@ async fn shutdown_signal(state: Shared, idle_secs: u64) {
         _ = terminate => eprintln!("SIGTERM received, graceful shutdown"),
         _ = idle => {}
     }
+}
+
+
+// ---- Batch C flagship parity: local AI gate + evidence labelling ----
+// Start/stop toggles only this service's AI gate (shared Ollama untouched).
+// Load/temperature: >=90C defers, >=85C downshifts (see ai_status.rs);
+// unreadable load/temperature is cannot_judge, never "idle/safe".
+mod ai_status;
+static AI_GATE: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(true);
+async fn ai_status_h() -> axum::Json<serde_json::Value> {
+    axum::Json(ai_status::status_json(
+        AI_GATE.load(std::sync::atomic::Ordering::Relaxed)))
+}
+async fn ai_start_h() -> axum::Json<serde_json::Value> {
+    AI_GATE.store(true, std::sync::atomic::Ordering::Relaxed);
+    ai_status_h().await
+}
+async fn ai_stop_h() -> axum::Json<serde_json::Value> {
+    AI_GATE.store(false, std::sync::atomic::Ordering::Relaxed);
+    ai_status_h().await
+}
+async fn evidence_h() -> axum::Json<serde_json::Value> {
+    axum::Json(serde_json::json!({
+        "schema": "tw-evidence-label/1",
+        "evidence_classes": ["observed","satellite","model","registry",
+                             "statistics","cannot_judge"],
+        "pmtiles": "cannot_judge",
+        "pmtiles_note_zh": "範本預設不含 GIS 圖磚，PMTiles 明示 cannot_judge，衍生服務依適用性整合",
+        "pmtiles_note_en": "Template ships no GIS tiles by default; PMTiles declared cannot_judge, derived services integrate where applicable",
+        "cannot_judge_note": "cannot_judge 不代表安全/良好；缺資料不臆測",
+        "creator": "HHHuang", "license": "MIT"
+    }))
 }
 
 #[tokio::main]
