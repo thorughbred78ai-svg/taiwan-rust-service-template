@@ -10,7 +10,7 @@
 
 ![Screenshot](docs/screenshot.png)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-axum-orange.svg)](https://www.rust-lang.org/)
 [![Creator](https://img.shields.io/badge/Creator-HHHuang-blue.svg)](https://github.com/thorughbred78ai-svg)
 
@@ -88,7 +88,7 @@ IDLE_TIMEOUT_SECS=0 cargo run --release       # 永不閒置退出
 - Socket activation 與 SIGTERM 處理僅 Unix；Windows 直接綁定、Ctrl-C 停止。
 - 非官方工具；接上真實資料後，正式資訊以官方來源為準。
 
-Creator: HHHuang · License: MIT
+Creator: HHHuang · License: MIT OR Apache-2.0
 
 ---
 
